@@ -32,6 +32,7 @@ Target: **Neovim 0.12.5** on Linux/Wayland, with `mapleader = " "` and `maplocal
         ├── mason-dap.lua    # Installs DAP servers (codelldb, netcoredbg, debugpy)
         ├── mason-lspconfig.lua # Installs + auto-enables LSP servers
         ├── noice.lua        # LSP progress / command UI
+        ├── render-markdown.lua # In-buffer markdown rendering
         ├── rustaceanvim.lua # rust-analyzer (owns rust_analyzer)
         ├── snacks.lua       # snacks.nvim picker (primary find UX)
         ├── supermaven.lua   # AI completion
@@ -130,6 +131,8 @@ Current keymap surface:
 - **Utilities**: `nvim-autopairs`, `todo-comments.nvim`, `trouble.nvim`
 - **AI**: `supermaven-nvim` (inline), `agentic.nvim` (chat, via `opencode-acp`)
 - **Syntax**: `nvim-treesitter` on `branch = "master"`
+- **Markdown**: `render-markdown.nvim` renders headings, lists, tables, etc. in-buffer (lazy on `markdown`/`markdown.mdx` filetypes)
+- **Treesitter caveat**: `master` is frozen and predates Neovim 0.12's capture shape, so `ts.lua`'s `init` overrides the markdown injections query with Neovim's bundled one. Do not remove that shim without migrating to the `main` branch.
 - **Hints**: `which-key.nvim` v3 on `VeryLazy`; `<leader>w` is a proxy for `<c-w>`, not a real mapping
 - `<leader>a` is agentic, `<leader>c` is LSP code actions. LSP goto keys stay unprefixed (`gd`, `gr`, `K`) since they get typed constantly.
 
