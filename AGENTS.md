@@ -159,6 +159,7 @@ Current keymap surface:
 
 - `init.lua` prepends `~/.local/bin` to `$PATH`; the fish shell does not include it. `tree-sitter` and `dotnet-easydotnet` are installed there.
 - C# setup uses `dotnet-easydotnet` (a `dotnet tool` in `~/.local/bin`) plus easy-dotnet.nvim, with `alacritty` as the external terminal.
+- Rust setup uses `rustaceanvim` for `rust-analyzer`, which comes from rustup, not mason. The `rust-analyzer` on `$PATH` is only a rustup proxy, so it must be installed per toolchain with `rustup component add rust-analyzer`; without it every launch fails with `Unknown binary 'rust-analyzer'` while the rest of the config looks fine.
 - No `sudo` access; system-wide installs are not possible.
 - Optional, not installed: `wl-clipboard`/`xdg-utils` (system clipboard, needed for agentic image paste), `dotnet-ef` (EF migrations), `lazygit`, kitty/wezterm/ghostty (snacks image rendering).
 
