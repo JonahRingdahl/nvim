@@ -35,7 +35,6 @@ Target: **Neovim 0.12.5** on Linux/Wayland, with `mapleader = " "` and `maplocal
         ├── render-markdown.lua # In-buffer markdown rendering
         ├── rustaceanvim.lua # rust-analyzer (owns rust_analyzer)
         ├── snacks.lua       # snacks.nvim picker (primary find UX)
-        ├── supermaven.lua   # AI completion
         ├── telescope.lua    # Telescope (secondary finder)
         ├── todo-comments.lua # TODO highlighting
         ├── trouble.lua      # Diagnostics viewer
@@ -59,7 +58,7 @@ No build system. Validation happens on Neovim startup.
 `--headless` is fine for most checks. Two known headless-only artifacts, not real bugs:
 
 - `:checkhealth snacks` may report `` `vim.ui.select` is not set to `Snacks.picker.select` ``. snacks loads the picker on the `UIEnter` autocmd, which does not fire in headless. Run health after `UIEnter` (from a `VimEnter` autocmd + `vim.schedule`) to see the real result.
-- Anything gated on `Insert`/`BufRead` events (blink, gitsigns, treesitter, supermaven, autopairs) will not have loaded yet. Force them with `require("lazy").load({ plugins = { "<name>" } })` before `require`-ing.
+- Anything gated on `Insert`/`BufRead` events (blink, gitsigns, treesitter, autopairs) will not have loaded yet. Force them with `require("lazy").load({ plugins = { "<name>" } })` before `require`-ing.
 
 ### Single File Testing
 
@@ -129,7 +128,7 @@ Current keymap surface:
 - **Git**: `gitsigns.nvim`
 - **UI**: `noice.nvim`, `lualine.nvim` (cyberdream theme), `cyberdream.nvim`
 - **Utilities**: `nvim-autopairs`, `todo-comments.nvim`, `trouble.nvim`
-- **AI**: `supermaven-nvim` (inline), `agentic.nvim` (chat, via `opencode-acp`)
+- **AI**: `agentic.nvim` (chat, via `opencode-acp`); no inline completion plugin
 - **Syntax**: `nvim-treesitter` on `branch = "master"`
 - **Markdown**: `render-markdown.nvim` renders headings, lists, tables, etc. in-buffer (lazy on `markdown`/`markdown.mdx` filetypes)
 - **Treesitter caveat**: `master` is frozen and predates Neovim 0.12's capture shape, so `ts.lua`'s `init` overrides the markdown injections query with Neovim's bundled one. Do not remove that shim without migrating to the `main` branch.
