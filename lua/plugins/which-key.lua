@@ -17,6 +17,7 @@ return {
       -- Window management reuses the <C-w> defaults, so no new mapping needed.
       { "<leader>w", proxy = "<c-w>", group = "windows" },
       { "<leader>f", group = "find" },
+      { "<leader>g", group = "git" },
       { "<leader>s", group = "split" },
       { "<leader>t", group = "terminal" },
       { "<leader>d", group = "debug" },

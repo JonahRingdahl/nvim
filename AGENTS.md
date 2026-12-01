@@ -30,7 +30,7 @@ Target: **Neovim 0.12.5** on Linux/Wayland, with `mapleader = " "` and `maplocal
         ├── lualine.lua      # Status line
         ├── mason.lua        # Installs lua_ls, codelldb, netcoredbg
         ├── rustaceanvim.lua # rust-analyzer (owns the Rust client)
-        ├── snacks.lua       # snacks.nvim picker (the only finder)
+        ├── snacks.lua       # snacks.nvim (picker, explorer, indent, statuscolumn, ...)
         ├── ts.lua           # nvim-treesitter (branch = "main")
         └── which-key.lua    # Keymap hint popup on <leader>
 ```
@@ -105,7 +105,10 @@ Current keymap surface:
 
 | Group | Keys |
 | --- | --- |
-| Find (snacks) | `<leader>ff` files, `fg` live grep, `fs` grep word, `fb` buffers, `fr` recent, `fp` projects, `fd` diagnostics |
+| Find (snacks) | `<leader>ff` files, `fg` live grep, `fs` grep word, `fb` buffers, `fr` recent, `fp` projects, `fd` diagnostics, `fo` buffer symbols, `fS` workspace symbols |
+| Explorer | `<leader>e` file explorer (`nvim .` opens it too) |
+| Git | `<leader>gg` status, `gl` log, `gd` diff |
+| Notifications | `<leader>n` history |
 | Windows | `<leader>sv` split right, `sh` split below, `h/j/k/l` navigate, `q` close pane, `Q` quit |
 | Terminal | `<leader><Return>` new pane, `<Esc>` in terminal-mode |
 | Debugging | `<F5>` continue, `<F10>` over, `<F11>` into, `<F12>` out, `<leader>b` breakpoint, `<leader>dr` REPL |
@@ -115,7 +118,8 @@ Current keymap surface:
 | Hints | `<leader>?` buffer-local keymaps |
 
 ### Current Plugin Ecosystem
-- **Find**: `snacks.nvim` picker only; it also provides `vim.ui.select` and is easy-dotnet's configured picker
+- **Find**: `snacks.nvim` picker only; it also provides `vim.ui.select` and is easy-dotnet's configured picker. Modules enabled in `snacks.lua`: `picker`, `explorer`, `bigfile`, `indent`, `statuscolumn`, `notifier`, `dashboard`, `words`.
+- **snacks caveat**: passing a module table in `opts` is what enables that module; unlisted modules stay off (`Snacks.setup` only flips `enabled` for keys present in `opts`). `words` is pinned to normal mode on purpose: its defaults also run `documentHighlight` on `CursorMovedI`.
 - **Completion**: `blink.cmp` (LSP, path, snippets, buffer)
 - **LSP**: native `vim.lsp.config`; `lua_ls` for this config, `rust-analyzer` via `rustaceanvim`, Roslyn via `easy-dotnet`
 - **Debugging**: `nvim-dap` + `nvim-dap-ui`; adapters (`codelldb`, `netcoredbg`) are registered by hand in `dap.lua`, launch configs come from rustaceanvim / easy-dotnet
