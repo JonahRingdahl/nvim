@@ -56,5 +56,12 @@ return {
       end,
       desc = "Snacks projects",
     },
+    {
+      "<leader>fd",
+      function()
+        require("snacks").picker.diagnostics()
+      end,
+      desc = "Snacks diagnostics",
+    },
   },
 }

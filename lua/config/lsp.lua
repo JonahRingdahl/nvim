@@ -1,6 +1,6 @@
 -- LSP client configuration via the native Neovim 0.11+ API.
--- Servers are enabled by mason-lspconfig automatically; this file only adds
--- global keybindings and buffer behaviour on attach.
+-- rust-analyzer is started by rustaceanvim and Roslyn by easy-dotnet; the
+-- servers enabled at the bottom are the ones neither plugin owns.
 
 local function on_attach(ev)
   local opts = { buffer = ev.buf }
@@ -11,7 +11,7 @@ local function on_attach(ev)
   vim.keymap.set("n", "gi", vim.lsp.buf.implementation, vim.tbl_extend("force", opts, { desc = "LSP goto implementation" }))
   vim.keymap.set("n", "K", vim.lsp.buf.hover, vim.tbl_extend("force", opts, { desc = "LSP hover" }))
   vim.keymap.set("n", "<C-k>", vim.lsp.buf.signature_help, vim.tbl_extend("force", opts, { desc = "LSP signature help" }))
-  -- LSP actions live under <leader>c. <leader>a belongs to agentic.nvim.
+  -- LSP actions live under <leader>c.
   vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, vim.tbl_extend("force", opts, { desc = "LSP rename" }))
   vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, vim.tbl_extend("force", opts, { desc = "LSP code action" }))
   vim.keymap.set("n", "<leader>ci", function()
@@ -42,18 +42,6 @@ vim.lsp.config("*", {
 })
 
 -- Per-server settings that need to apply to every instance of that server.
-vim.lsp.config("clangd", {
-  settings = {
-    clangd = {
-      formatting = {
-        use_tab = false,
-        tab_size = 2,
-        indent_width = 2,
-      },
-    },
-  },
-})
-
 vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
@@ -75,4 +63,6 @@ vim.lsp.config("easy_dotnet", {
   },
 })
 
--- LSP handlers customized via noice
+-- Servers not owned by a plugin. Configs (cmd/filetypes) come from
+-- nvim-lspconfig, which is installed as a plain dependency for exactly this.
+vim.lsp.enable("lua_ls")

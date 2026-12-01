@@ -1,9 +1,11 @@
+-- Debug frontend for Rust and .NET.
+-- Rust launch configs come from rustaceanvim, .NET ones from easy-dotnet;
+-- this file only registers the adapters and the UI/keymaps.
 return {
   "mfussenegger/nvim-dap",
   dependencies = {
     "rcarriga/nvim-dap-ui",
-    "theHamsta/nvim-dap-virtual-text",
-    "nvim-neotest/nvim-nio",
+    "nvim-neotest/nvim-nio", -- async lib required by nvim-dap-ui
   },
   config = function()
     local dap = require("dap")
@@ -24,19 +26,6 @@ return {
       dapui.close()
     end
 
-    -- Rust debug configs are provided by rustaceanvim itself.
-
-    dap.configurations.python = {
-      {
-        type = "python",
-        name = "Debug",
-        request = "launch",
-        program = "${file}",
-        cwd = "${workspaceFolder}",
-        stopOnEntry = true,
-      },
-    }
-
     dap.adapters.codelldb = {
       type = "server",
       host = "127.0.0.1",
@@ -53,23 +42,6 @@ return {
       command = "netcoredbg",
       args = { "--interpreter=vscode" },
     }
-
-    -- C/C++ debug configs. rustaceanvim also provides these, but they are
-    -- defined here so debugging works in C/C++ buffers without rust-analyzer.
-    dap.configurations.cpp = {
-      {
-        type = "codelldb",
-        name = "Debug",
-        request = "launch",
-        program = function()
-          return vim.fn.input("Executable: ", "${workspaceFolder}/", "file")
-        end,
-        cwd = "${workspaceFolder}",
-        stopOnEntry = false,
-      },
-    }
-
-    dap.configurations.c = dap.configurations.cpp
 
     vim.keymap.set("n", "<F5>", dap.continue, { desc = "Start/continue debugging" })
     vim.keymap.set("n", "<F10>", dap.step_over, { desc = "Step over" })

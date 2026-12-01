@@ -1,46 +1,32 @@
+-- Parsers and queries for the languages actually written here. `main` is the
+-- 0.12-compatible rewrite: it installs parsers (needs the `tree-sitter` CLI,
+-- see AGENTS.md) and ships queries, while highlighting itself is Neovim's.
+local parsers = {
+  "bash",
+  "c_sharp",
+  "json",
+  "lua",
+  "markdown",
+  "rust",
+  "toml",
+  "vim",
+  "vimdoc",
+  "xml", -- csproj / sln / props
+}
+
 return {
   "nvim-treesitter/nvim-treesitter",
-  branch = "master",
+  branch = "main",
+  lazy = false,
   build = ":TSUpdate",
-  event = { "BufReadPost", "BufNewFile" },
-  init = function()
-    -- `master` is frozen and predates Neovim 0.12's capture shape, so its
-    -- markdown injections query uses legacy directives that throw while
-    -- parsing code fences and inline content. Prefer the compatible query
-    -- bundled with Neovim by setting it before any markdown buffer loads.
-    local bundled = vim.env.VIMRUNTIME .. "/queries/markdown/injections.scm"
-    local file = io.open(bundled, "r")
-    if file then
-      vim.treesitter.query.set("markdown", "injections", file:read("*a"))
-      file:close()
-    end
-  end,
-  opts = {
-    ensure_installed = {
-      "lua",
-      "vim",
-      "vimdoc",
-      "bash",
-      "python",
-      "javascript",
-      "html",
-      "css",
-      "json",
-      "c",
-      "cpp",
-      "c_sharp",
-      "odin",
-      "rust",
-      "markdown",
-    },
-    highlight = {
-      enable = true,
-    },
-    indent = {
-      enable = true,
-    },
-  },
-  config = function(_, opts)
-    require("nvim-treesitter.configs").setup(opts)
+  config = function()
+    require("nvim-treesitter").install(parsers)
+
+    vim.api.nvim_create_autocmd("FileType", {
+      callback = function()
+        -- start() throws when the filetype has no parser installed.
+        pcall(vim.treesitter.start)
+      end,
+    })
   end,
 }

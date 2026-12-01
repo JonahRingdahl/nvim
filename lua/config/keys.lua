@@ -21,15 +21,10 @@ vim.keymap.set("n", "<leader>Q", ":qa!<CR>", { desc = "Close nvim" })
 
 -- File finding: snacks.nvim owns these keys (see lua/plugins/snacks.lua).
 -- <leader>ff find files, <leader>fg live grep, <leader>fs grep word,
--- <leader>fb buffers, <leader>fr recent, <leader>fp projects.
---
--- Telescope remains available for its own pickers and is kept as a dependency
--- of easy-dotnet, so keep a few direct entry points:
-vim.keymap.set("n", "<leader>tf", require("telescope.builtin").find_files, { desc = "Telescope find files" })
-vim.keymap.set("n", "<leader>tg", require("telescope.builtin").live_grep, { desc = "Telescope live grep" })
-vim.keymap.set("n", "<leader>tb", require("telescope.builtin").buffers, { desc = "Telescope buffers" })
+-- <leader>fb buffers, <leader>fr recent, <leader>fp projects,
+-- <leader>fd diagnostics.
 
--- Inlay hints are an LSP action, so they moved from <leader>th to <leader>ci
--- to sit with <leader>ca / <leader>cr.
+-- Inlay hints are an LSP action, so they live on <leader>ci with
+-- <leader>ca / <leader>cr (see lua/config/lsp.lua).
 
 -- DAP keybindings are set in lua/plugins/dap.lua once nvim-dap has loaded.

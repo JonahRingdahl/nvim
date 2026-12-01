@@ -16,13 +16,8 @@ return {
                 dapui = true,
                 gitsigns = true,
                 lazy = true,
-                markdown = true,
-                noice = true,
-                notify = true,
                 snacks = true,
-                telescope = true,
                 treesitter = true,
-                trouble = true,
                 whichkey = true,
             },
         })

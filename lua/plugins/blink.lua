@@ -1,24 +1,6 @@
--- The documentation popout should never be shorter than the suggestion list.
+-- Documentation popout is padded to at least this height so it never reads as
+-- a sliver next to the suggestion list.
 local min_doc_height = 10
-
--- Hover docs regularly contain ``` fenced code blocks. nvim-treesitter's
--- injection handling crashes when blink parses the popout buffer as markdown
--- (`attempt to call method 'range' (a nil value)`), which kills the whole
--- render. Dropping the language tag keeps the fence as a plain markdown code
--- block, so the docs still render instead of erroring.
-local function drop_code_fence_langs(documentation)
-    if type(documentation) ~= "table" or type(documentation.value) ~= "string" then
-        return documentation
-    end
-
-    local lines = {}
-    for _, line in ipairs(vim.split(documentation.value, "\n", { plain = true })) do
-        local indent, fence = line:match("^(%s*)(```+)%s*%w+%s*$")
-        table.insert(lines, indent and (indent .. fence) or line)
-    end
-
-    return { kind = documentation.kind or "markdown", value = table.concat(lines, "\n") }
-end
 
 return {
     "saghen/blink.cmp",
@@ -85,7 +67,7 @@ return {
                      -- when the selection changes while scrolling the menu.
                      update_delay_ms = 100,
                      draw = function(opts)
-                         local documentation = drop_code_fence_langs(opts.item.documentation)
+                         local documentation = opts.item.documentation
 
                          -- Never let one bad hover break the popout.
                          if not pcall(opts.default_implementation, { documentation = documentation }) then

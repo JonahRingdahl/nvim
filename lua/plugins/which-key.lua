@@ -6,7 +6,8 @@ return {
   event = "VeryLazy",
   opts = {
     preset = "modern",
-    delay = 200,
+    -- Keep the wait short: this delay is pure input latency on <leader>.
+    delay = 50,
     win = {
       border = "rounded",
       padding = { 1, 2 },
@@ -17,10 +18,9 @@ return {
       { "<leader>w", proxy = "<c-w>", group = "windows" },
       { "<leader>f", group = "find" },
       { "<leader>s", group = "split" },
-      { "<leader>t", group = "terminal / telescope" },
+      { "<leader>t", group = "terminal" },
       { "<leader>d", group = "debug" },
       { "<leader>q", group = "quit" },
-      { "<leader>a", group = "agentic" },
       { "<leader>c", group = "code action / rename / inlay hints" },
     },
   },
