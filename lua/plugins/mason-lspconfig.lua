@@ -15,7 +15,11 @@ return {
       "lua_ls",
     },
     automatic_enable = {
-      exclude = { "rust_analyzer" },
+      -- Servers owned by another plugin. Enabling these starts a second client
+      -- that fights the real one.
+      -- rust_analyzer: rustaceanvim manages it.
+      -- csharp_ls: easy-dotnet ships Roslyn for C#/F#.
+      exclude = { "rust_analyzer", "csharp_ls" },
     },
   },
 }
