@@ -18,6 +18,7 @@ return {
       { "<leader>w", proxy = "<c-w>", group = "windows" },
       { "<leader>f", group = "find" },
       { "<leader>g", group = "git" },
+      { "<leader>a", group = "agentic" },
       { "<leader>s", group = "split" },
       { "<leader>t", group = "terminal" },
       { "<leader>d", group = "debug" },

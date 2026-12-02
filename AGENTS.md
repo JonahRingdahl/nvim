@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository is a Neovim configuration using Lua and the lazy.nvim plugin manager. It is scoped to **Rust and .NET development**: language support comes from `rustaceanvim` and `easy-dotnet.nvim`, there are no AI plugins, and one picker (snacks) is used throughout.
+This repository is a Neovim configuration using Lua and the lazy.nvim plugin manager. It is scoped to **Rust and .NET development**: language support comes from `rustaceanvim` and `easy-dotnet.nvim`, one picker (snacks) is used throughout, and the only AI surface is an on-demand ACP chat (agentic.nvim) — no inline completion.
 
 Target: **Neovim 0.12.5** on Linux/Wayland, with `mapleader = " "` and `maplocalleader = "\\"`.
 
@@ -20,6 +20,7 @@ Target: **Neovim 0.12.5** on Linux/Wayland, with `mapleader = " "` and `maplocal
     │   ├── lsp.lua          # vim.lsp.config + LspAttach keymaps
     │   └── diagnostics.lua  # vim.diagnostic.config
     └── plugins/             # lazy.nvim specs, auto-imported by lua/config/lazy.lua
+        ├── agentic.lua      # ACP chat via `opencode acp`, on-demand only
         ├── autopair.lua     # Auto bracket pairing
         ├── blink.lua        # Completion engine
         ├── cyberdream.lua   # Color scheme
@@ -115,11 +116,13 @@ Current keymap surface:
 | LSP goto | `gd` definition, `gD` declaration, `gr` references, `gi` implementation, `K` hover, `<C-k>` signature help |
 | LSP code | `<leader>ca` code action, `<leader>cr` rename, `<leader>ci` toggle inlay hints |
 | .NET | `<C-p>` run profile |
+| Agentic | `<leader>aa` toggle chat, `ac` add file/selection, `an` new session |
 | Hints | `<leader>?` buffer-local keymaps |
 
 ### Current Plugin Ecosystem
 - **Find**: `snacks.nvim` picker only; it also provides `vim.ui.select` and is easy-dotnet's configured picker. Modules enabled in `snacks.lua`: `picker`, `explorer`, `bigfile`, `indent`, `statuscolumn`, `notifier`, `dashboard`, `words`.
 - **snacks caveat**: passing a module table in `opts` is what enables that module; unlisted modules stay off (`Snacks.setup` only flips `enabled` for keys present in `opts`). `words` is pinned to normal mode on purpose: its defaults also run `documentHighlight` on `CursorMovedI`.
+- **AI**: `agentic.nvim` is an ACP chat UI only; it starts sessions through `opencode acp` when you toggle it. No inline completion and no per-keystroke AI hooks.
 - **Completion**: `blink.cmp` (LSP, path, snippets, buffer)
 - **LSP**: native `vim.lsp.config`; `lua_ls` for this config, `rust-analyzer` via `rustaceanvim`, Roslyn via `easy-dotnet`
 - **Debugging**: `nvim-dap` + `nvim-dap-ui`; adapters (`codelldb`, `netcoredbg`) are registered by hand in `dap.lua`, launch configs come from rustaceanvim / easy-dotnet
@@ -129,7 +132,7 @@ Current keymap surface:
 - **Syntax**: `nvim-treesitter` on `branch = "main"` (0.12-compatible rewrite)
 - **Hints**: `which-key.nvim` v3 on `VeryLazy`, `delay = 50`; `<leader>w` is a proxy for `<c-w>`, not a real mapping
 - `<leader>c` is LSP code actions. LSP goto keys stay unprefixed (`gd`, `gr`, `K`) since they get typed constantly.
-- Deliberately absent: AI plugins, noice, telescope, trouble, todo-comments, render-markdown, mason-lspconfig, mason-nvim-dap. Do not reintroduce them without a concrete need: ui2 covers noice's job, snacks covers the pickers, diagnostics live in `snacks.picker.diagnostics`.
+- Deliberately absent: inline completion (supermaven, copilot-style ghost text), noice, telescope, trouble, todo-comments, render-markdown, mason-lspconfig, mason-nvim-dap. Do not reintroduce them without a concrete need: ui2 covers noice's job, snacks covers the pickers, agentic is chat-only, diagnostics live in `snacks.picker.diagnostics`.
 
 ### LSP Configuration
 - Uses the native `vim.lsp.config` / `vim.lsp.enable` / `LspAttach` API (Neovim 0.11+). Do **not** reintroduce `williamboman/*` repos or `handlers = {}`.
@@ -165,9 +168,10 @@ Current keymap surface:
 - `nvim-treesitter` (`main`) shells out to the `tree-sitter` CLI. It is the prebuilt Linux x64 release binary (`v0.27.2`) unpacked into `~/.local/bin`; without it parser installs fail while the config itself still loads.
 - C# setup uses `dotnet-easydotnet` (a `dotnet tool`) plus easy-dotnet.nvim, with `alacritty` as the external terminal. Roslyn is installed by easy-dotnet as a dotnet tool, not by mason.
 - Rust setup uses `rustaceanvim` for `rust-analyzer`, which comes from rustup, not mason. The `rust-analyzer` on `$PATH` is only a rustup proxy, so it must be installed per toolchain with `rustup component add rust-analyzer`; without it every launch fails with `Unknown binary 'rust-analyzer'` while the rest of the config looks fine.
+- Agentic's `opencode-acp` provider shells out to `opencode acp`; the CLI is `/usr/bin/opencode` (v2.4.3), not managed by mason. If `opencode` is missing, the plugin loads fine but session creation fails.
 - Mason exists only to install `lua_ls`, `codelldb`, and `netcoredbg`. Add to `ensure_installed` in `mason.lua` rather than adding an installer plugin.
 - No `sudo` access; system-wide installs are not possible.
-- Optional, not installed: `wl-clipboard`/`xdg-utils` (system clipboard), `dotnet-ef` (EF migrations), `lazygit`, kitty/wezterm/ghostty (snacks image rendering).
+- Optional and present: `wl-clipboard` (`wl-paste`, used by agentic image paste), `xdg-utils` (`xdg-open`), `lazygit`. Optional and not installed: `dotnet-ef` (EF migrations), kitty/wezterm/ghostty (snacks image rendering).
 
 ## Notes for Agents
 - Personal Neovim config; modify with care
